@@ -1,21 +1,10 @@
 # Aoc2026
 
-**TODO: Add description**
+Going back to Elixir as I'm not working with it day to day now.
 
-## Installation
+- `asdf install`
 
-If [available in Hex](https://hex.pm/docs/publish), the package can be installed
-by adding `aoc2026` to your list of dependencies in `mix.exs`:
 
-```elixir
-def deps do
-  [
-    {:aoc2026, "~> 0.1.0"}
-  ]
-end
-```
-
-Documentation can be generated with [ExDoc](https://github.com/elixir-lang/ex_doc)
-and published on [HexDocs](https://hexdocs.pm). Once published, the docs can
-be found at <https://hexdocs.pm/aoc2026>.
+To run a specific day/part:
+`mix run -e 'Aoc2026.Day1.part1'`
 
