@@ -53,6 +53,24 @@ defmodule Aoc2026.Day2 do
   def part1 do
     File.read!("./input/day2.txt")
     |> String.split("", trim: true)
+    |> calculate()
+    |> IO.inspect()
+  end
+
+  def part2 do
+    totals = File.read!("./input/day2.txt")
+    |> String.split("", trim: true)
+    |> Enum.frequencies()
+
+    Enum.flat_map(["r", "v", "b", "g", "y", "o"], fn color ->
+      List.duplicate(color, Map.get(totals, color, 0))
+    end)
+    |> calculate()
+    |> IO.inspect()
+  end
+
+  defp calculate(list) do
+    list
     |> Enum.reduce({0, "r"}, fn next, {total, current} ->
       current_distances = Map.get(@weights, current, %{})
 
@@ -61,6 +79,6 @@ defmodule Aoc2026.Day2 do
       {total, next}
     end)
     |> elem(0)
-    |> IO.inspect()
   end
+
 end
